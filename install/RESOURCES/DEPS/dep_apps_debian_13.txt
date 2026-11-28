@@ -114,6 +114,6 @@ htop
 #### Librarian
 recollcmd
 
-#### SceenShot
+#### ScreenShot
 scrot
 #libsqlclient-dev
