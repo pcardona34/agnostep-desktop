@@ -1,7 +1,8 @@
 #!/bin/bash
 
 ####################################################
-### AGNoStep Desktop - by Patrick Cardona
+### AGNoStep Desktop Wizard
+### Patrick Cardona
 ### pcardona34 @ Github
 ###
 ### Thanks for the GNUstep Developers Community
@@ -120,4 +121,4 @@ else
 fi
 print_size
 
-popd
+popd 
