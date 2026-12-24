@@ -130,6 +130,10 @@ done
 ### We manage the case of existing folders in English or in French
 l18n_folder
 
+
+####################### <<< REPRENDRE ICI >>> ############################
+
+
 ####################################################
 ### Samples
 STR="Sample Files"

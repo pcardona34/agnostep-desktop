@@ -1,0 +1,18 @@
+[submodule "1_agnostep-init"]
+	path = MODULES/1_agnostep-init
+	url = https://github.com/pcardona34/1_agnostep-init
+[submodule "2_gnustep-system-legacy"]
+	path = MODULES/2_gnustep-system-legacy
+	url = https://github.com/pcardona34/2_gnustep-system-legacy
+[submodule "3_agnostep-windowmanager"]
+	path = MODULES/3_agnostep-windowmanager
+	url = https://github.com/pcardona34/3_agnostep-windowmanager
+[submodule "4_gnustep-frameworks"]
+	path = MODULES/4_gnustep-frameworks
+	url = https://github.com/pcardona34/4_gnustep-frameworks
+[submodule "5_gnustep-core-apps"]
+	path = MODULES/5_gnustep-core-apps
+	url = https://github.com/pcardona34/5_gnustep-core-apps
+[submodule "MODULES/6_agnostep-settings"]
+	path = MODULES/6_agnostep-settings
+	url = https://github.com/pcardona34/6_agnostep-settings

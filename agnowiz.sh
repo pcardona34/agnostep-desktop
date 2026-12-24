@@ -130,36 +130,45 @@ if main_menu; then
     echo "You chose $REP"
     submenu_header "$REP"
 
-    list_items "$REP"
-    submenu_foot
-    # shellcheck source=/dev/null
-    . "$SUBMENU" || exit 1
-    if main_item_menu;then
-        ITEM=$(cat "$FICHTEMP")
-        echo "You chose $ITEM"
-        pushd . >/dev/null
-        cd MODULES/"${REP}"/"${ITEM}" || exit 1
-        # shellcheck source=/dev/null
-        if [ -f INFO.ini ] && [ -r INFO.ini ];then
-        	. INFO.ini
-        else
-        	alert "Could not read INFO.ini."
-        	exit 1
-        fi
-        dialog --sleep 3 --backtitle "${ITEM_NAME}" --title "About" --infobox \
+    if list_items "$REP";then
+    	submenu_foot
+    	# shellcheck source=/dev/null
+    	. "$SUBMENU" || exit 1
+    	if main_item_menu;then
+        	ITEM=$(cat "$FICHTEMP")
+        	echo "You chose $ITEM"
+        	pushd . >/dev/null
+        	cd MODULES/"${REP}"/"${ITEM}" || exit 1
+        
+        	if [ -f INFO.ini ] && [ -r INFO.ini ];then
+        		# We do not want a ghost item name
+				unset ITEM_NAME
+        		# shellcheck source=/dev/null
+        		. INFO.ini
+        		if [ -z "${ITEM_NAME}" ];then
+        			alert "Malformed INFO.ini in ${ITEM}. Aborted."
+        			exit 1
+        		fi
+        	else
+        		alert "Could not read INFO.ini."
+        		exit 1
+        	fi
+        
+        	dialog --backtitle "${ITEM_NAME}" --title "About" --msgbox \
            "${LONG}" 12 60
-        if dialog --backtitle "${ITEM_NAME}" --title "Installation" \
+        	if dialog --backtitle "${ITEM_NAME}" --title "Installation" \
             --yesno "Do you confirm the installation of ${ITEM_NAME}?" 12 60
-        then
-            if [ "${ITEM_NAME:0:8}" == "Template" ];then
-                alert "This is not a true ITEM. Abandon."
-                exit 1
-            fi
-            if [ "${ITEM_NAME}" == "ALL" ];then
-                info "This is a special case: all the items will be installed for that category..."
+        	then
+            	if [ "${ITEM_NAME:0:8}" == "Template" ];then
+                  alert "This is not a true ITEM. Abandon."
+                	exit 1
+            	fi
+           if [ "${ITEM_NAME}" == "ALL" ];then
+                info "This is a special case: all the items will be installed \
+                for that category..."
                 sleep 3
                 cd ..
-                for ITEM in ./*
+                for ITEM in *
                 do
                 	if [ -d "${ITEM}" ];then
                 		case "${ITEM}" in
@@ -169,8 +178,14 @@ if main_menu; then
                 			pushd . >/dev/null
                 			cd "${ITEM}" || exit 1
 							if [ -f INFO.ini ] && [ -r INFO.ini ];then
+								# We do not want a ghost item name
+								unset ITEM_NAME
         						# shellcheck source=/dev/null
         						. INFO.ini
+        						if [ -z "$INFO_ITEM" ];then
+        							alert "Malformed INFO.ini in ${ITEM}. Aborting"
+        							exit 1
+        						fi
         					else
         						alert "Could not read INFO.ini."
         						exit 1
@@ -272,4 +287,5 @@ if main_menu; then
             info "Installation aborted by User."
         fi
     fi
+  fi
 fi
