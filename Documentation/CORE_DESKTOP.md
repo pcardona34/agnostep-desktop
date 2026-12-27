@@ -15,7 +15,7 @@
   - The Desktop layer is not enabled by default and we do not encourage to use it.
 - The **Dock**: we use Window Maker own Dock[^1]. We use also its *Clip*.
 
-[^1:] Why not using the Dock provided by GWorkspace itself? Until now, despite many tries,  I was not able to get dynamic appicons contents nor badges with it.
+[^1]: Why not using the Dock provided by GWorkspace itself? Until now, despite many tries,  I was not able to get dynamic appicons contents nor badges with it.
 
 ### Session management
 
@@ -46,7 +46,7 @@ You could also try several alternatives...
 
 - **pkgdemon/gnustep-windowwmanager** by Joseph Maloney (forked from **Gershwin** project, itself forked from **uroswm**):  it does not yet work with Legacy[^2], but builds with modern runtime.
 
-[^2:] Porting to Legacy would be a huge work, because you need to inspect and replace each @property and set/get methods.
+[^2]: Porting to Legacy would be a huge work, because you need to inspect and replace each @property and set/get methods.
 
 > [!WARNING]
 > I found some issue with Panels missing their titlebar, like within GNUMail after a time elapsed.
@@ -79,7 +79,7 @@ Of course, you can add more apps with [Agnostep Apps Manager](../../../../agnost
 > [!WARNING]
 > It seems not working with gnustep-windowwmanager:feature not yest implemented.
 
-### Under the ground
+## Under the ground
 
 This section provides more technical infos.
  
