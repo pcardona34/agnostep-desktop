@@ -4,7 +4,7 @@
 
 ### Window Manager
 
-- **Window Manager**: it is a **forked** build of Window Maker (no more debian default package version) to fit better with GNUstep applications. My fork comes from Greg's one (gcasa/gs-wmaker) itself forked from [native Ondrej Florian's work](https://github.com/onflapp/gs-wmaker) for the [GSDE] project.
+- **Window Manager**: it is a **forked** build of Window Maker (no more debian default package version) to fit better with GNUstep applications. My fork comes from Greg's one (gcasa/gs-wmaker) itself forked from [native Ondrej Florian's work](https://github.com/onflapp/gs-wmaker) for the [GSDE](https://github.com/onflapp/gs-desktop) project.
 
 > [!NOTE]
 > Since release 2.0.0, we removed `--static` option to permit again customization. This will continue with the third.
