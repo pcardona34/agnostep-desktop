@@ -1,5 +1,8 @@
 # agnostep-desktop
 
+> [!NOTE]
+> Agnostep Wizard is complete and complies with the new AGNoStep design by modules. You can test it now.
+
 This is the core component of [AGNoStep](../../../agnostep) project: its Desktop. It is provided under the [MIT License](LICENSE).
 
 To understand the whole project and how the components work together, read [AGNoStep Main Documentation](../../../agnostep/blob/main/Documentation), mainly its [Overwiew](../../../agnostep/blob/main/Documentation/OVERVIEW.md).
