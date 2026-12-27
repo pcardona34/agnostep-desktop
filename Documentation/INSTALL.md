@@ -39,7 +39,7 @@ Otherwise, namely on Debian Lite, install `sudo`, then add the current user (by 
 ```
 
 > [!NOTE]
-> On Debian for the Raspberry Pi, is has been already done.
+> On Debian for the Raspberry Pi, it has been already done.
 
 ### D- Git
 
@@ -65,6 +65,7 @@ Otherwise, namely on Debian Lite, install `sudo`, then add the current user (by 
 ```console
 	git clone https://github.com/pcardona34/agnostep-desktop
 	cd agnostep-desktop
+```
 
 ## II. Run the wizard
 
@@ -79,7 +80,7 @@ bash ./agnowiz.sh
 > By default, the Wizard will set and install the **GNUstep Legacy runtime**.
 > If you would like the Modern one (with **libobjc2**), you must customize the installation before you run the wizard: read [MODERN Howto](Documentation/MODERN.md); make the changes and then come back here.
 
-Then, from the main menu, follow all the stages from 1 to 6... See [B- The installation stages detailed](###b-the-installation-stages-detailed).
+Then, from the main menu, follow all the stages from 1 to 6... See [B- The installation stages detailed](b-the-installation-stages-detailed).
 
 Then try it with:
 
@@ -117,7 +118,7 @@ Thanks to the new design, each module is updated each time the Wizard runs. So y
 
 ### B- The installation stages detailed
 
-Each stage is using a module: follow each link to read details ans related items.
+Each stage is using a module: follow each link to read details and related items.
 
 - [1_agnostep-init](../../../../1_agnostep-init): prepare the installation.
 - [2_gnustep-system-legacy](../../../../2_gnustep-system-legacy):  install tools and make, then GNUstep libs and Legacy runtime; or [2_gnustep-system-modern](../../../../): install GCD, libobjc2, then GNUstep libs and Modern runtime,  with ARC and Blocks enabled.
