@@ -16,3 +16,9 @@
 [submodule "MODULES/6_agnostep-settings"]
 	path = MODULES/6_agnostep-settings
 	url = https://github.com/pcardona34/6_agnostep-settings
+[submodule "MODULES/7_agnostep-login"]
+	path = MODULES/7_agnostep-login
+	url = https://github.com/pcardona34/7_agnostep-login
+[submodule "MODULES/2_gnustep-system-modern"]
+	path = MODULES/2_gnustep-system-modern
+	url = https://github.com/pcardona34/2_gnustep-system-modern

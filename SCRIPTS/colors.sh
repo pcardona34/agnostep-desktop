@@ -16,7 +16,12 @@
 
 COLORS="YES"
 if [ -z "$LOG" ];then
-	. log.sh || . SCRIPTS/log.sh
+	if [ -f SCRIPTS/log.sh ] && [ -r SCRIPTS/log.sh ];then
+		. SCRIPTS/log.sh
+	else
+		"Printf: Log script was  not found. Aborted."
+		exit 1
+	fi
 fi
 
 ##########################

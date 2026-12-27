@@ -92,6 +92,12 @@ else
 fi
 
 ################################
+### Modern env?
+if [ -f SCRIPTS/env_modern.sh ] && [ -r SCRIPTS/env_modern.sh ];then
+	. SCRIPTS/env_modern.sh
+fi
+
+################################
 ### Building dynamic menu
 main_menu_header
 

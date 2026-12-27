@@ -1,35 +1,34 @@
-# AGNoStep - agnostep-desktop
+# AGNoStep Desktop - INSTALL
 
-## I. How to install the Core Desktop (from SOURCES)
+## I. Prerequisites
 
-### CAUTION!
+### A- Computer wired to the Internet
 
-> [!CAUTION]
-> NEVER install any related GNUstep Debian or Redhat package: this would conflict with the GNUstep System built by AGNoStep and break your System. To install the Desktop, use ever AGNoStep Wizard.
-> In the console: `./agnowiz.sh`
-> Then, to add more applications, install [AGNoStep-Apps-Manager](../../../../agnostep-apps-manager).
+- OS updates, dependencies and also Agnostep modules need all to fetch content from the Internet.
 
-### Lite OS expected
+### B- Debian Lite OS expected
 
-1) Install Minimal Debian: you can download the minimal installation image from the Debian website and create a bootable USB drive.
+1) Install a fresh minimal Debian Trixie (13.x): you can download the minimal installation image from the [Debian website](https://www.debian.org/distrib/netinst) and create a bootable USB drive.
 
-Then, boot from the USB and follow the installation prompts to set up your system:
-
-See: <https://www.debian.org/distrib/netinst>
+> [!NOTE]
+> Until now, the whole Agnostep project has been developped and tested on a **Debian Trixie OS** (13.x). It could not work on BSD, or another GNU/Linux family, like Redhat or Fedora, until you adjust all the dependencies. If you do so, let me know: pull requests are welcome.
 
 > [!TIP]
 > **On a Raspberry Pi**, use instead `RPI Imager` to copy the Raspberry Pi 64-Bit Lite OS image on your SD card.
 
-2) Boot with your USB key or SD-card to load the Debian Lite System.
+2) Boot with your USB key or SD-card:
+  - With the RPI flavour, the Debian Lite System will be readt to use. Follow on B stage.
+  - With a standard Debian Lite image, follow the installation instructions to setup the system. 
 
-3) Your User account must belongs to the group 'sudo': 
-You must have root privileges:
+### C- Privileges
+
+- Your User account must belongs to the group 'sudo: you must have root privileges:
 
 ```console
 	sudo -v
 ```
 
-Otherwise, namely on Debian Lite, install sudo, then add the current user (by example'patrick' below) to the 'sudo' group:
+Otherwise, namely on Debian Lite, install `sudo`, then add the current user (by example'patrick' below) to the 'sudo' group:
 
 ```console
    su
@@ -40,156 +39,95 @@ Otherwise, namely on Debian Lite, install sudo, then add the current user (by ex
 ```
 
 > [!NOTE]
-> Until now, most of the installation scripts are only in English.  
-> L18N of AGNoStep depends of the state of the respective translations of the apps in the GNUstep project.
-> The installer script will let you choose the most accurate locale.
+> On Debian for the Raspberry Pi, is has been already done.
 
-### Prerequisites
+### D- Git
 
-- Install 'git':
+- You must install git to fetch this repo.
 
 ```console
 	sudo apt install git
 ```
 
-- Create a 'SOURCES' directory to build all is needed:
+### E- Coding folder
+
+- Create a 'SOURCES' directory in you home folder to build all is needed:
 
 ```console
+	cd
 	mkdir SOURCES && cd SOURCES
 ```
+
+### F - Fetch agnostep-desktop repo
 
 - Clone this repository:
 
 ```console
 	git clone https://github.com/pcardona34/agnostep-desktop
-```
-	
-### Start AGNoStep Wizard
-
-```console
 	cd agnostep-desktop
-```
 
-- If you already installed a previous version, udpdate with:
+## II. Run the wizard
 
-```console
-	git pull
-```
-
-- Now you are ready to execute the main Agnostep Wizard script:
+> [!CAUTION]
+> NEVER install any related GNUstep lib or app from any Debian or any Redhat package: this would conflict with the GNUstep System built by AGNoStep and break your System. To install the Desktop, use ever AGNoStep Wizard like below.
 
 ```console
-	./agnowiz.sh
+bash ./agnowiz.sh
 ```
 
-The first time, you should run from the above menu these items in this order:
+> [!NOTE]
+> By default, the Wizard will set and install the **GNUstep Legacy runtime**.
+> If you would like the Modern one (with **libobjc2**), you must customize the installation before you run the wizard: read [MODERN Howto](Documentation/MODERN.md); make the changes and then come back here.
 
-1. Prep: set the locale,update the system, install needed tools.
-1. Core: will install the Core Desktop.
-1. Apps: will install all the Core Apps.
-1. Settings: will set and prepare the X session...
-1. DM: will install the Display Manager.
+Then, from the main menu, follow all the stages from 1 to 6... See [B- The installation stages detailed](###b-the-installation-stages-detailed).
 
-You can view progress and info messages while AGNoStep Wizard is installing.
-After several minutes, you should be able to start the AGNoStep Desktop:
+Then try it with:
 
-- With `startx` (after stage 4) 
-- From `Lightdm` graphical Login (after stage 5). 
-
-> [!TIP]
-> After the Display Manager has been set, if you need to use CLI again, use TTY2 to log into the console: `CTRL-ALT-F2`.  
-> Then go back to the graphical environment with: `CTRL-ALT-F7`.
-	
----
-
-## If something inexpected happens
-
-If the above 'Core' stage failed for some reason,  
-try the following alternative manual stages to be able to note the issue concerned.
-
-### Manual Alernative Install Way
-
-#### A-1) Prepare the installation (mainly build tools and debian dependencies):
-	
-> [!TIP]
-> The point './' before a command means to search and execute the script in the current directory:
-
-```console
-	cd install
-	./1_prep.sh
-```
-
-#### A-2) Install Window Maker:
-
-```console
-	./2_install_wmaker.sh
-```
-
-#### A-3) Install the Core GNUstep:
-
-```console
-	./3_install_gnustep.sh	
-```
-
-#### A-4) Install the Frameworks:
-
-```console
-	./4_install_frameworks.sh
-```
-
-#### A-5) Install Core apps and Wrappers:
-
-```console
-	./5_install_core_apps.sh
-```
-#### A-6) Set the X session:
-
-```console
-	./6_desktop_settings.sh
-```
-
-##### Testing: start the X server and AGNoStep Desktop:
-	
 ```console
 	cd && startx
 ```
 
-> [!Note]
-> If you want to regenerate your default user's setting, log out the Desktop, log in a tty console and do the following:
+If all is right and expected:
+- Logout the desktop and run again `Agnostep Wizard`.
+- From the main menu, choose stage 7 to install a display manager (graphical login).
 
-```console
-	cd ~/SOURCES/agnostep-desktop
-	./agnowiz.sh
-```
+> [!TIP]
+> Once the Display Manager has been set, if you need to use CLI again, use TTY2 to log into the console: `CTRL-ALT-F2`.  
+> Then go back to the graphical environment with: `CTRL-ALT-F7` (from a graphical session startd with `lightDM`) or `CTRL-ALT-F3` (from a graphical session startd with `loginpanel.app`).
 
-- Choose item "Settings" from the menu.
+## III - Localization
 
-#### A-7) If all is right, logout again and install the Display Manager from a tty console:
+> [!NOTE]
+> Until now, most of the installation scripts are only in English.
+> But the installer script will let you choose the most accurate locale.
 
-```console
-	./7_install_DM.sh
-```
+- Localization within installed AGNoStep Desktop depends of the state of the respective translations of the apps in the GNUstep project. We tried to provide French localization for most applications.
 
-## II. Theming your Desktop
+## IV - Misc
 
-By default, Agnostep Desktop has been installed with default GNUstep theme. To use the in purpose AGNOSTEP theme, 
-or another theme, get it from its repo: [agnostep-theme](../../../../agnostep-theme).
+### A- About updating
 
-## III. How to install more apps?
+#### Can I update from a previous release of Agnostep Desktop?
 
-You must install and use [AGNoStep-Apps-Manager](../../../../agnostep-apps-manager).
+NO. As Agnostep design was completely changed, you may not update from the first or the second release. You must start from a fresh install.
 
-## IV. How to reinstall/update Core Desktop after an udpate of the project repo
+#### How the 3rd release will update itself
 
-- Log in a TTY session.
-- Run again Agnostep Wizard.
-- Then, choose item: **Update**.
+Thanks to the new design, each module is updated each time the Wizard runs. So you have ever the latest.
 
-Then, from the main menu:
+### B- The installation stages detailed
 
-1. Core
-2. Apps
-3. Settings
+Each stage is using a module: follow each link to read details ans related items.
 
-> [!CAUTION]
-> You will rebuild all!
+- [1_agnostep-init](../../../../1_agnostep-init): prepare the installation.
+- [2_gnustep-system-legacy](../../../../2_gnustep-system-legacy):  install tools and make, then GNUstep libs and Legacy runtime; or [2_gnustep-system-modern](../../../../): install GCD, libobjc2, then GNUstep libs and Modern runtime,  with ARC and Blocks enabled.
+- [3_agnostep-windowmanager](../../../../3_agnostep-windowmanager): install a windowmanager.
+- [4_gnustep-frameworks](../../../../4_gnustep-frameworks): install all needed GNUstep frameworks.
+- [5_gnustep-core-apps](../../../../5_gnustep-core-apps): install core applications.
+- [6_agnostep-settings](../../../../6_agnostep-settings): set user settings.
+- [7_agnostep-login](../../../../7_agnostep-login): install a graphical login (display manager).
+
+### C- Quick Run
+
+- What could be a *Quick Run*? It would be a way to automate all the user's choices and execute the whole installation process from  stages 1 to 7.
+- This feature should be provided soon. Not yet.

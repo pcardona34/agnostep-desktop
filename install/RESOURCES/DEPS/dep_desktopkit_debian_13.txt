@@ -1,5 +1,0 @@
-# Deps for DesktopKit
-# OS: debian 13.x
-
-libmagic-dev
-

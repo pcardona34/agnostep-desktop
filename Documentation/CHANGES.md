@@ -1,33 +1,35 @@
-# CHANGES: AGNoStep - agnostep-desktop
+# CHANGES: AGNoStep Desktop
 
 ## Changes of the Release Beta 3.0.0 (work in progress)
 
-### New Modern architecture provided
+### New Wizard Design
 
-- This Toolchain and runtime both provide a **modern GNUstep system**:  
-with namely: Apple Grand Central Dispatch, GNUstep **libobjc2**  
+- Following the New Agnostep General Design, the new **Agnostep Desktop Wizard** is using **dynamic menus** with enabled modules (see `MODULES.ini`). Each **Agnostep module** is provided by a *git submodule*. In each module, you have **items** following the **AUPI specification** as described in the main Agnostep project.
+
+### New Modern runtime provided
+
+- This 3rd release provides an **alternative Toolchain** to build a **modern GNustep runtime** with namely: Apple Grand Central Dispatch, GNUstep **libobjc2**  
 compiled with **Clang**.
-  - The relevant modern Desktop uses three pure objective C components:
-  - **gnustep-windowmanager** (forked form Joe's Maloney) as an alternative to   
+
+- The relevant modern Desktop provides **optional alternative components** too:
+  - **gnustep-windowmanager** (forked from Joe's Maloney) as an alternative to   
 wmaker.
   - **apps-dock** (by Greg Casamento) as a modern Dock.
   - **Finder (FileViewer)** : as an alternative to GWorkspace.
-  - Menu style is MacOS style.
 
-Of course, if you do not want this modern feature yet, you can   
+Of course, if you do not want these modern features yet, you can   
 still install the Classic desktop: see below.
 
-### Classic is still there
+### Classic (Legacy) is still there
 
 - Of course, agnostep-desktop still provides a **Classic** Desktop with  
-stability and daily use in mind with both Window Maker and  
-GWorkspace, with NeXTSyle like menus and GNUstep Legacy runtime with  
-GCC compiler.
+stability and daily use in mind with NeXTSyle like menus and GNUstep Legacy runtime built with GNU GCC compiler. It uses both Window Maker (but a forked build now) and  
+GWorkspace (latest build too: 1.2.0) 
 
 ### Simplified Core Apps List
 
 - **Core Apps list** was reduced to improve testing of the Desktop  
-installation: i.e. SystemPreferences, GWorkspace, and Terminal.
+installation: i.e. SystemPreferences, GWorkspace and Terminal.
 
 ### New Frameworks
 
@@ -35,6 +37,13 @@ Two frameworks were added from GSDE project:
 
 - **SystemKit**
 - **DesktopKit**
+
+> [!WARNING]
+> Not building yet with Legacy... Work in progress.
+
+### New Graphic Login
+
+- On stage 7th, a new Login Panel (fork of loginpanel.app) will be provided as an alternative to lightdm: work in progress.
 
 ### Theming 
 
@@ -52,7 +61,9 @@ Wallpapers collection management was also removed and ported to a separate modul
 
 AgnostepManager was removed and ported to its own repository:
 
-- See [agnostep-apps-maanger](../../../../agnostep-apps-manager)
+- See new [agnostep-apps-manager](../../../../agnostep-apps-manager)
+- It will provide an enhanced apps catalog too and follow the new General Agnostep Design.
+- As it could work on other GNUstep desktop projects, it aims to become an universal GNUstep applications installer basis...
 
 ### Improved Bash Scripts
 
@@ -60,8 +71,8 @@ AgnostepManager was removed and ported to its own repository:
  was broken since `Agnostep-theme` was included in the core  
 Agnostep project.
 - All installation scripts revised and improved.
+- Most of them rewritten to fit with the new design of the Wizard.
+ 
+### Misc
 
-
-## Changes of the previous Release 2
-
-See in its respective release commits.
+- New CLI logo for all Agnostep tools and modules.

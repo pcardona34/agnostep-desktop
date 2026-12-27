@@ -1,71 +1,43 @@
 # agnostep-desktop
 
 This is the core component of [AGNoStep](../../../agnostep) project: its Desktop. It is provided under the [MIT License](LICENSE).
+
 To understand the whole project and how the components work together, read [AGNoStep Main Documentation](../../../agnostep/blob/main/Documentation), mainly its [Overwiew](../../../agnostep/blob/main/Documentation/OVERVIEW.md).
 
 - Read [RELEASE](Documentation/RELEASE.md) to know the current status.
 - See [CHANGES](Documentation/CHANGES.md) to read the details of the latest changes.
 
-## Screenshot
+## Screenshots
 
 AGNostep-desktop Classic with defaults GNUstep theme. This Third Release is minimalist.
 
 ![AGNoStep-Desktop](Screenshots/Agnostep_3_Classic.png)
 
+AGNostep-desktop classic **customized** with a theme (see [agnostep-theme](../../../agnostep-theme)) and a background (see [agnostep-wall](../../../agnostep-wall)) and several apps installed with [agnostep-apps-manager](../../../agnostep-apps-manager).
+
+![AGNoStep-Desktop-Customized](Screenshots/Agnostep_3_Customized.png)
+
 ## Components
 
-This Third release provides a choice between _Classic_ and _Modern_ Desktop.
+This Third release provides a choice between _Classic_ (still recommended) and _Modern_  (more experimental) Desktops.
 
-### Of the Classic Desktop
+### Classic Desktop
 
-This Core Desktop provides:
+The Classic Desktop is **enabled by default** and it provides the **Legacy** GNUstep runtime built from latest commits (git clone) with the GNU Compiler: **GCC**. Read [Core Desktop](Documentation/CORE_DESKTOP.md) to get more info.
 
-- The **Legacy** GNUstep System built from latest commits with the GNU Compiler: GCC.
-- Window Manager: Window Maker.
-- Workspace: GWorkspace built from the latest commits.
-- Dock: Window Maker own Dock.
-- Other Core Applications: SystemPreferences, Terminal.
+### Modern Desktop
 
-### Of the Modern Desktop
+This Modern Core Desktop is **disabled by default**. Read below [How to install](##how-to-install) to change this setting. 
 
-This Core Desktop provides:
+It provides the **Modern** GNUstep runtime (**libobjc2**) built from latest commits (git clone) with the **Clang** compiler. Read [Core Desktop](Documentation/CORE_DESKTOP.md) to get more info.
 
-- Grand Central Dispatch.
-- The **Modern** GNUstep System (**libobjc2**) built from latest commits with the **Clang** compiler.
-- Window Manager: gnustep-window-manager by Joseph Maloney.
-- Workspace: *Finder* (FileViewer) by Greg Casamento.
-- Dock: WMDock by Greg Casamento.
-- Other Core Applications: SystemPreferences, Terminal.
+> [!CAUTION]
+> When you choose a GNUstep runtime, Legacy or Modern, you cannot then switch to the other. Mixing the both is not recommended. So if you change your mind, you will need to reinstall all the stuff: libs, frameworks and applications too on a new fresh system.
 
 ## How to install
 
-Read [INSTALL](Documentation/INSTALL.md) first to understand all the stages.
+- Read [INSTALL](Documentation/INSTALL.md).
 
-**Quick way**: on a fresh minimal Debian Trixie (13.x) on a computer wired to Internet, clone this repo and then execute:
+## How to add more apps
 
-```console	
-	./agnowiz.sh
-```
-
-It will show up **Agnostep Wizard**.
-
-From the main menu:
-
-1. **Prepare** the environment: item 'Prep'.
-2. Install the **Core Desktop**: item  'Core'.
-1. Install the **Core apps**: item 'Apps'.
-1. Set the X session for the user with **Settings**.
-
-Then try it with:
-
-```console
-	cd && startx
-```
-
-If all is right and expected, logout the desktop and run again `Agnostep Wizard`:
-
-```console	
-	./agnowiz.sh
-```
-
-From the main menu, choose **"DM"** item to install the Display Manager.
+- Install and use then [agnostep-apps-manager](../../../agnostep-apps-manager).

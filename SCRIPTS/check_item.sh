@@ -112,9 +112,9 @@ if ! [ -d "${LIBS}" ];then
 fi
 
 if [ -f "${LIBS}/lib${LIB}.so" ];then
-	ok "The Library ${LIB} has been found."
+	ok "The Library ${LIB} has been found"
 elif [ -f "${LIBS}/libgnustep-${LIB}.so" ];then
-	ok "The GNUstep Library ${LIB} has been found."
+	ok "The GNUstep Library ${LIB} has been found"
 else
 	alert "The Library ${LIB} was not found.\nPlease, report this issue at:\n${ISSUES}"
 	return 1
